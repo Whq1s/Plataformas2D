@@ -19,6 +19,6 @@ public class GameManager : MonoBehaviour{
     }
 
     public void CharacterDeath(){
-        
+        FindAnyObjectByType<Character>().ResetCharacterPosition();
     }
 }

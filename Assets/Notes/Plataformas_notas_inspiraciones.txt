@@ -28,11 +28,12 @@ Empty GO_ collision, tag: pitofdeath (orsmth) on collisionenter -> player dies, 
 
 Gamemanager manages player death. -> player script: obn coliision tag == death -> gamemanager.instance.death_respawn. Inside death_respawn transform.position = initialPosition;
 
+[Done]
 Character position inicial guardar en start 
 on start: posicion inicial = vector2.zero;
 positionInicial = transform.position
-to get initial position from when charcter touches ground : on collisionenter if tag = ground && position inicial == vector2.zero
-transofr rotation quartenion identity
+[DONE]to get initial position from when charcter touches ground : on collisionenter if tag = ground && position inicial == vector2.zero
+transofr rotation quartenion identity [DONE]
 
 //
 

@@ -61,10 +61,18 @@ public class Character : MonoBehaviour
     }
 
     void OnCollisionEnter2D(Collision2D collision)  {
-        if(collision.transform.tag == "MainFloor" && initialPosition == Vector2.zero){
+        if(collision.transform.tag == "MainFloor" && initialPosition == Vector2.zero && !isTouchingFloor){
             isTouchingFloor = true;
             initialPosition = transform.position;
             Debug.Log(initialPosition);
         }
+        if(collision.transform.tag == "Death"){
+            GameManager.instance.CharacterDeath();
+        }
+    }
+
+    public void ResetCharacterPosition(){
+        transform.position = initialPosition;
+        transform.rotation = Quaternion.identity;
     }
 }
