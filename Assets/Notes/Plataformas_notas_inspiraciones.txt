@@ -47,4 +47,10 @@ if ==; then i can set the boxColliderComponent to true. (.enabled = true)
 
 //
 
+transform.rotate to rotate enemy when it changes direction
+
 On trigger enter2D for triggers instead of CollisionEnter2D
+
+//
+
+Attacks cound as triggers as you get back to the previous animation the character was doing. Trigger is the atribute

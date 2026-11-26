@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,10 @@ public class Character : MonoBehaviour
     public Vector2 low;
     public bool isOnFloor;
     public LayerMask floorLayer;
+    //Carrots
+    private int currentCarrots;
+    public TMP_Text carrotsText;
+    public int totalLevelCarrots;
 
     //getInitialPosition
     private Vector2 initialPosition;
@@ -23,6 +28,9 @@ public class Character : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         initialPosition = Vector2.zero;
+        totalLevelCarrots = GameObject.FindGameObjectsWithTag("Carrot").Length;
+        currentCarrots = 0;
+        carrotsText.text = currentCarrots.ToString();
     }
 
     // Update is called once per frame
@@ -68,6 +76,13 @@ public class Character : MonoBehaviour
         }
         if(collision.transform.tag == "Death"){
             GameManager.instance.CharacterDeath();
+        }
+        if(collision.transform.tag == "Carrot"){
+            Destroy(collision.gameObject);
+            currentCarrots++;
+            carrotsText.text = currentCarrots.ToString();
+        } if(collision.transform.tag == "FinishDoor" && currentCarrots == totalLevelCarrots){
+            GameManager.instance.SwitchLevel();
         }
     }
 
