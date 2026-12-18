@@ -15,6 +15,10 @@ public class GameManager : MonoBehaviour{
 
     public void SwitchLevel(){
         Scene currentScene = SceneManager.GetActiveScene();
-        SceneManager.LoadScene((currentScene.buildIndex -1) + 1);
+        SceneManager.LoadScene(currentScene.buildIndex + 1);
+    }
+
+    public void CharacterDeath(){
+        FindAnyObjectByType<Character>().ResetCharacterPosition();
     }
 }

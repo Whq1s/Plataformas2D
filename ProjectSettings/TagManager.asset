@@ -7,6 +7,8 @@ TagManager:
   - FinishDoor
   - LevelBorder
   - Death
+  - MainFloor
+  - Carrot
   layers:
   - Default
   - TransparentFX
